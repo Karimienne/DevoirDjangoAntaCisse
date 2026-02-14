@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1>Liste des Emprunts</h1>
+
+<a href="{% url 'addEmprunt' %}">Ajouter Emprunt</a>
+
+<hr>
+
+<ul>
+{% for emprunt in emprunts %}
+    <li>
+        {{ emprun.livre.titre }} - Emprunté le {{ emprunt.dateEmprunt }}
+    </li>
+{% empty %}
+    <li>Aucun emprunt</li>
+{% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'accueil' %}">⬅ Retour Accueil</a>
+
+{% endblock %}

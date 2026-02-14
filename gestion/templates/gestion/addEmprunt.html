@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1>Ajouter Emprunt</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Livre :</label><br>
+    <select name="livre">
+        {% for livre in livres %}
+            <option value="{{ livre.id }}">
+                {{ livre.titre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Emprunter</button>
+</form>
+
+<br>
+<a href="{% url 'listeEmprunt' %}">⬅ Retour</a>
+
+{% endblock %}

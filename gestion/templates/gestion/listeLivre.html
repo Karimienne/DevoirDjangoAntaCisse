@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1>Liste des Livres</h1>
+
+<a href="{% url 'addLivre' %}">Ajouter un Livre</a>
+
+<hr>
+
+<ul>
+{% for livre in livres %}
+    <li>
+        <strong>{{ livre.titre }}</strong> - {{ livre.auteur }} (ISBN: {{ livre.isbn }})
+
+        <a href="{% url 'modifLivre' livre.id %}">Modifier</a>
+        <a href="{% url 'supLivre' livre.id %}">Supprimer</a>
+    </li>
+{% empty %}
+    <li>Aucun livre enregistré</li>
+{% endfor %}
+</ul>
+
+<br>
+<a href="{% url 'accueil' %}">⬅ Retour Accueil</a>
+
+{% endblock %}

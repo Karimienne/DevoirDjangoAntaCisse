@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1>Modifier Livre</h1>
+
+<form method="POST" action="{% url 'updateLivre' %}">
+    {% csrf_token %}
+
+    <input type="hidden" name="id" value="{{ livre.id }}">
+
+    <label>Titre :</label><br>
+    <input type="text" name="titre" value="{{ livre.titre }}"><br><br>
+
+    <label>Auteur :</label><br>
+    <input type="text" name="auteur" value="{{ livre.auteur }}"><br><br>
+
+    <label>ISBN :</label><br>
+    <input type="text" name="isbn" value="{{ livre.isbn }}"><br><br>
+
+    <button type="submit">Modifier</button>
+</form>
+
+<br>
+<a href="{% url 'listeLivre' %}">⬅ Retour</a>
+
+{% endblock %}

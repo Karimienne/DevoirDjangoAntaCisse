@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h1>ACCUEIL</h1>
+
+<p><strong>Nombre de livres disponibles :</strong> {{ nb_dispo }}</p>
+
+{% if livre_plus %}
+    <p><strong>Livre le plus emprunté :</strong> {{ livre_plus.titre }}</p>
+{% else %}
+    <p>Aucun emprunt pour le moment</p>
+{% endif %}
+
+<hr>
+
+<a href="{% url 'listeLivre' %}">Gestion des Livres</a><br><br>
+<a href="{% url 'listeEmprunt' %}">Gestion des Emprunts</a>
+
+{% endblock %}
